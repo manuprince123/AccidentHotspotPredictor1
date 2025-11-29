@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { PublicNav } from "@/components/layout/PublicNav";
 import { HotspotMap } from "@/components/map/HotspotMap";
 import { useAccidentData } from "@/data/mockData";
@@ -9,11 +9,18 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { AlertTriangle, CheckCircle, MapPin, Navigation, Cloud, ThermometerSun, Activity } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { queryClient } from "@/lib/queryClient";
 
 export default function Home() {
-  const { data: accidents } = useAccidentData();
+  const { data: accidents, refetch } = useAccidentData();
   const [riskResult, setRiskResult] = useState<null | { level: 'low' | 'medium' | 'high', probability: number }>(null);
   const [loading, setLoading] = useState(false);
+
+  // Refetch accidents data when home page loads to pick up any new added risks
+  useEffect(() => {
+    queryClient.invalidateQueries({ queryKey: ['accidents'] });
+    refetch();
+  }, [refetch]);
 
   const handlePredict = () => {
     setLoading(true);
