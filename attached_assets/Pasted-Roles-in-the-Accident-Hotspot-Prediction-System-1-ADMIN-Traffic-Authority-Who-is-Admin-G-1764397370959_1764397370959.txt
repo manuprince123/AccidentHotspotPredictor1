@@ -1,0 +1,171 @@
+Roles in the Accident Hotspot Prediction System 🟥 1. ADMIN (Traffic Authority) ✔ Who is Admin?
+
+Government traffic department
+
+Road safety authority
+
+Police traffic monitoring unit
+
+✔ Admin Privileges & Capabilities:
+
+Login Required
+
+Admin must authenticate with email + password.
+
+Upload / Update Accident Data
+
+Admin can update CSV data
+
+Add new accident history
+
+Add new GPS road locations
+
+Modify road conditions
+
+Train / Retrain the ML Model
+
+Admin can trigger ML model update
+
+Model improves accuracy
+
+Manage Users
+
+Deactivate/Block users
+
+Approve new admin roles (optional)
+
+View Full Analytics
+
+Accident heat map
+
+Detailed accident statistics
+
+Fatal vs Non-fatal accidents
+
+Prediction confidence levels
+
+Export Reports
+
+PDF / Excel risk reports
+
+Add Preventive Measures Example:
+
+put speed bump
+
+install camera
+
+change speed limit
+
+add zebra crossing
+
+Admin Dashboard Includes:
+
+Total accidents in last 3 years
+
+Most dangerous locations
+
+Trend graphs
+
+Model accuracy
+
+🟦 2. USER (Public View Only) ✔ Who is User?
+
+Common citizens
+
+Drivers
+
+Insurance providers
+
+Researchers / students
+
+✔ User Capabilities:
+
+No Login Required (Optional) User can directly access:
+
+View Accident Hotspots
+
+See Red zones on map
+
+View risk levels: High / Medium / Low
+
+Check Risk for a Location User can enter:
+
+road type
+
+speed
+
+traffic volume
+
+weather
+
+etc.
+
+And system returns:
+
+Accident Risk: HIGH Confidence: 82%
+
+User cannot modify data ❌ Cannot add accidents ❌ Cannot change dataset ❌ Cannot retrain model ❌ Cannot see confidential admin analytics
+
+User UI is simple
+
+Map
+
+Prediction form
+
+Result display
+
+🔄 Workflow Example 🚓 Admin Side Admin logs in → Uploads updated accident data → Trains ML model → Reviews hotspot analytics → Saves results to database → Publishes risk map publicly
+
+👨 User Side User opens site → Views heat map → Optionally enters traffic parameters → Receives accident risk prediction → Drives more safely
+
+🧩 Simplified System Diagram (text explanation) [Admin Panel] | (adds data) V [Dataset] | V [ML Model Training] | V [Database of Risk Models] | +-----------> [User Application – Read Only]
+
+Admins write to system Users only read.
+
+🖥️ Login Access Control Feature Admin User Login Required Yes No ML model retraining Yes No Upload new accident data Yes No View aggregated analytics Yes Limited Predict accident risk manually Yes Yes View accident hotspots map Yes Yes Edit system settings Yes No 🚦 Example Use Case Story Scenario:
+
+A busy highway area has increasing accidents.
+
+Admin uploads new accident data
+
+Model retrains
+
+Risk probability for that highway increases
+
+Map marks area RED
+
+User sees this hotspot
+
+User becomes cautious & drives slowly
+
+System prevents future accidents.
+
+👍 Summary
+
+Admin (Traffic Authority)
+
+Manages data
+
+Trains model
+
+Runs analytics
+
+Publishes hotspot risks
+
+User (General Public)
+
+Can view accident hotspots
+
+Can check risk
+
+Cannot change data
+
+Cannot modify model
+
+If you want next:
+
+I can provide:
+
+✔ Admin Dashboard UI design ✔ User UI design ✔ Database schema ✔ Login system ✔ Python ML backend flow ✔ API routing ✔ Deployment guide
+
+Just tell me: 👉 Give admin dashboard UI design or 👉 Give full system architecture to build website use ml model only and train the model and use this dataset onlt to build an website use ml model model only and tra connect cloud and build completly include map
