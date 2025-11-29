@@ -1,14 +1,13 @@
 import { Home, BarChart2, Map, FileText, Users, Settings, LogOut, AlertTriangle, FilePlus } from "lucide-react";
-import { Link, useLocation, useRoute } from "wouter";
+import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 
 export function AppSidebar() {
   const [location] = useLocation();
-  const [, navigate] = useRoute("/");
 
   const handleLogout = () => {
     localStorage.removeItem("isLoggedIn");
-    navigate("/");
+    window.location.href = "/";
   };
 
   const navItems = [
