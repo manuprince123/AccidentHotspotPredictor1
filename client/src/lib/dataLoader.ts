@@ -24,9 +24,18 @@ export async function loadAccidentData(): Promise<AccidentData[]> {
       dynamicTyping: true,
       complete: (results) => {
         // Filter out any rows that might be empty or malformed
-        const validData = (results.data as AccidentData[]).filter(
+        let validData = (results.data as AccidentData[]).filter(
           (item) => item.accident_id && item.latitude && item.longitude
         );
+        
+        // Load newly added risks from localStorage
+        try {
+          const addedRisks = JSON.parse(localStorage.getItem('addedRisks') || '[]');
+          validData = [...validData, ...addedRisks];
+        } catch (e) {
+          console.warn("Could not load added risks from localStorage");
+        }
+        
         resolve(validData);
       },
       error: (error) => {

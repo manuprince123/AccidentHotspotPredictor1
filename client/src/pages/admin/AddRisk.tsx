@@ -25,14 +25,46 @@ export default function AddRisk() {
     e.preventDefault();
     setLoading(true);
     
+    // Get form data
+    const formData = new FormData(e.target as HTMLFormElement);
+    const severity = formData.get('severity') || '2';
+    const roadType = formData.get('roadType') || 'Highway';
+    const weather = formData.get('weather') || 'Clear';
+    const vehicleType = formData.get('vehicleType') || 'Car';
+    
+    // Create new risk record
+    const newRisk = {
+      accident_id: Date.now(),
+      latitude: parseFloat(coords.lat),
+      longitude: parseFloat(coords.lng),
+      weather: weather as string,
+      road_type: roadType as string,
+      severity: parseInt(severity as string),
+      hour_of_day: new Date().getHours(),
+      vehicle_type: vehicleType as string,
+      driver_age: 35,
+      drunk_driver: "no",
+      traffic_density: 3,
+      road_condition: "Moderate",
+      is_hotspot: "yes"
+    };
+    
+    // Save to localStorage
+    const existingRisks = JSON.parse(localStorage.getItem('addedRisks') || '[]');
+    existingRisks.push(newRisk);
+    localStorage.setItem('addedRisks', JSON.stringify(existingRisks));
+    
     // Simulate AI training / Database update
     setTimeout(() => {
       setLoading(false);
       toast({
-        title: "Data Uploaded Successfully",
-        description: "Accident record added. Model training scheduled for 02:00 AM.",
+        title: "Data Uploaded Successfully ✓",
+        description: `Risk added at (${coords.lat}, ${coords.lng}). Model training scheduled for 02:00 AM. Check main map to see the new hotspot!`,
         duration: 5000,
       });
+      // Reset form
+      (e.target as HTMLFormElement).reset?.();
+      setCoords({ lat: "28.7041", lng: "77.1025" });
     }, 1500);
   };
 
@@ -108,7 +140,7 @@ export default function AddRisk() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <Label>Severity Level</Label>
-                        <Select defaultValue="2">
+                        <Select defaultValue="2" name="severity">
                           <SelectTrigger>
                             <SelectValue placeholder="Select severity" />
                           </SelectTrigger>
@@ -123,7 +155,7 @@ export default function AddRisk() {
 
                       <div className="space-y-2">
                         <Label>Road Type</Label>
-                        <Select defaultValue="city">
+                        <Select defaultValue="city" name="roadType">
                           <SelectTrigger>
                             <SelectValue placeholder="Select road type" />
                           </SelectTrigger>
@@ -153,7 +185,7 @@ export default function AddRisk() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <Label>Weather Condition</Label>
-                        <Select defaultValue="clear">
+                        <Select defaultValue="clear" name="weather">
                           <SelectTrigger>
                             <SelectValue placeholder="Select weather" />
                           </SelectTrigger>
@@ -168,7 +200,7 @@ export default function AddRisk() {
 
                       <div className="space-y-2">
                         <Label>Road Condition</Label>
-                        <Select defaultValue="good">
+                        <Select defaultValue="good" name="roadCondition">
                           <SelectTrigger>
                             <SelectValue placeholder="Select condition" />
                           </SelectTrigger>
