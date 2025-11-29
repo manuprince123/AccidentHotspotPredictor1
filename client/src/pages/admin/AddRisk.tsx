@@ -10,10 +10,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
 import { AlertTriangle, FilePlus, MapPin, Save, Upload } from "lucide-react";
 
+import { LocationPickerMap } from "@/components/map/LocationPickerMap";
+
 export default function AddRisk() {
   const { toast } = useToast();
   const [loading, setLoading] = useState(false);
   const [coords, setCoords] = useState({ lat: "28.7041", lng: "77.1025" });
+
+  const handleLocationSelect = (lat: number, lng: number) => {
+    setCoords({ lat: lat.toFixed(6), lng: lng.toFixed(6) });
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -64,25 +70,37 @@ export default function AddRisk() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
-                        <Label>Latitude</Label>
-                        <div className="relative">
-                          <MapPin className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                          <Input 
-                            value={coords.lat} 
-                            onChange={(e) => setCoords({...coords, lat: e.target.value})}
-                            className="pl-9" 
+                        <Label>Location Selection</Label>
+                        <div className="h-[200px] w-full">
+                          <LocationPickerMap 
+                            lat={parseFloat(coords.lat) || 28.7041} 
+                            lng={parseFloat(coords.lng) || 77.1025} 
+                            onLocationSelect={handleLocationSelect}
                           />
                         </div>
                       </div>
                       <div className="space-y-2">
-                        <Label>Longitude</Label>
-                        <div className="relative">
-                          <MapPin className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
-                          <Input 
-                            value={coords.lng} 
-                            onChange={(e) => setCoords({...coords, lng: e.target.value})}
-                            className="pl-9" 
-                          />
+                        <div className="space-y-2">
+                          <Label>Latitude</Label>
+                          <div className="relative">
+                            <MapPin className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                            <Input 
+                              value={coords.lat} 
+                              onChange={(e) => setCoords({...coords, lat: e.target.value})}
+                              className="pl-9" 
+                            />
+                          </div>
+                        </div>
+                        <div className="space-y-2 mt-4">
+                          <Label>Longitude</Label>
+                          <div className="relative">
+                            <MapPin className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" />
+                            <Input 
+                              value={coords.lng} 
+                              onChange={(e) => setCoords({...coords, lng: e.target.value})}
+                              className="pl-9" 
+                            />
+                          </div>
                         </div>
                       </div>
                     </div>
