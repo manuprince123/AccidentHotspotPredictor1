@@ -2,17 +2,13 @@ import { useState } from "react";
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import { HotspotMap } from "@/components/map/HotspotMap";
 import { StatsCard } from "@/components/dashboard/StatsCard";
-import { MOCK_ACCIDENTS } from "@/data/mockData";
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
-import { AlertTriangle, Activity, MapPin, Car, CloudRain, Clock } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useToast } from "@/hooks/use-toast";
+import { useAccidentData } from "@/data/mockData";
 
 export default function AdminDashboard() {
   const [timeRange, setTimeRange] = useState("year");
   const { toast } = useToast();
   const [isRetraining, setIsRetraining] = useState(false);
+  const { data: accidents } = useAccidentData();
 
   const handleRetrain = () => {
     setIsRetraining(true);
@@ -27,17 +23,17 @@ export default function AdminDashboard() {
   };
 
   // Calculate stats
-  const totalAccidents = MOCK_ACCIDENTS.length;
-  const hotspots = MOCK_ACCIDENTS.filter(a => a.is_hotspot === "yes").length;
-  const highSeverity = MOCK_ACCIDENTS.filter(a => a.severity === 1).length; // Assuming 1 is highest
+  const totalAccidents = accidents.length;
+  const hotspots = accidents.filter(a => a.is_hotspot === "yes").length;
+  const highSeverity = accidents.filter(a => a.severity === 1).length; // Assuming 1 is highest
   
   // Prepare chart data
   const accidentsByHour = Array.from({ length: 24 }, (_, i) => ({
     hour: `${i}:00`,
-    count: MOCK_ACCIDENTS.filter(a => a.hour_of_day === i).length
+    count: accidents.filter(a => a.hour_of_day === i).length
   }));
 
-  const vehicleTypes = MOCK_ACCIDENTS.reduce((acc: any, curr) => {
+  const vehicleTypes = accidents.reduce((acc: any, curr) => {
     acc[curr.vehicle_type] = (acc[curr.vehicle_type] || 0) + 1;
     return acc;
   }, {});
@@ -119,7 +115,7 @@ export default function AdminDashboard() {
                 </CardTitle>
               </CardHeader>
               <CardContent className="flex-1 p-0 relative min-h-0">
-                <HotspotMap accidents={MOCK_ACCIDENTS} className="h-full w-full rounded-none border-0 rounded-b-lg" />
+                <HotspotMap accidents={accidents} className="h-full w-full rounded-none border-0 rounded-b-lg" />
               </CardContent>
             </Card>
 

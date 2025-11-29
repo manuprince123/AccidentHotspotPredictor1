@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { PublicNav } from "@/components/layout/PublicNav";
 import { HotspotMap } from "@/components/map/HotspotMap";
-import { MOCK_ACCIDENTS } from "@/data/mockData";
+import { useAccidentData } from "@/data/mockData";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
@@ -11,6 +11,7 @@ import { AlertTriangle, CheckCircle, MapPin, Navigation, Cloud, ThermometerSun, 
 import { cn } from "@/lib/utils";
 
 export default function Home() {
+  const { data: accidents } = useAccidentData();
   const [riskResult, setRiskResult] = useState<null | { level: 'low' | 'medium' | 'high', probability: number }>(null);
   const [loading, setLoading] = useState(false);
 
@@ -35,7 +36,7 @@ export default function Home() {
       <div className="flex-1 relative overflow-hidden">
         {/* Background Map */}
         <div className="absolute inset-0 z-0">
-          <HotspotMap accidents={MOCK_ACCIDENTS} />
+          <HotspotMap accidents={accidents} />
         </div>
 
         {/* Floating Prediction Panel */}
