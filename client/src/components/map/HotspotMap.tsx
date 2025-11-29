@@ -1,5 +1,5 @@
 import { MapContainer, TileLayer, CircleMarker, Popup } from "react-leaflet";
-import { AccidentData } from "@/data/mockData";
+import { AccidentData } from "@/lib/dataLoader";
 import { cn } from "@/lib/utils";
 
 interface HotspotMapProps {

@@ -3,6 +3,11 @@ import { AppSidebar } from "@/components/layout/AppSidebar";
 import { HotspotMap } from "@/components/map/HotspotMap";
 import { StatsCard } from "@/components/dashboard/StatsCard";
 import { useAccidentData } from "@/data/mockData";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
+import { AlertTriangle, Activity, MapPin, Car, Clock } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useToast } from "@/hooks/use-toast";
 
 export default function AdminDashboard() {
   const [timeRange, setTimeRange] = useState("year");
