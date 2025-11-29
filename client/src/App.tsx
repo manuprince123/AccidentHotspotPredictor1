@@ -7,6 +7,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/public/Home";
 import Login from "@/pages/auth/Login";
 import AdminDashboard from "@/pages/admin/Dashboard";
+import AddRisk from "@/pages/admin/AddRisk";
 
 function Router() {
   return (
@@ -14,6 +15,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/login" component={Login} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
+      <Route path="/admin/add-risk" component={AddRisk} />
       <Route path="/admin/map" component={AdminDashboard} /> {/* Reuse dashboard for demo map link */}
       <Route component={NotFound} />
     </Switch>

@@ -1,4 +1,4 @@
-import { Home, BarChart2, Map, FileText, Users, Settings, LogOut, AlertTriangle } from "lucide-react";
+import { Home, BarChart2, Map, FileText, Users, Settings, LogOut, AlertTriangle, FilePlus } from "lucide-react";
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
 
@@ -8,6 +8,7 @@ export function AppSidebar() {
   const navItems = [
     { icon: BarChart2, label: "Dashboard", href: "/admin/dashboard" },
     { icon: Map, label: "Hotspot Map", href: "/admin/map" },
+    { icon: FilePlus, label: "Add Risk Data", href: "/admin/add-risk" },
     { icon: FileText, label: "Reports", href: "/admin/reports" },
     { icon: Users, label: "User Management", href: "/admin/users" },
     { icon: Settings, label: "Settings", href: "/admin/settings" },
