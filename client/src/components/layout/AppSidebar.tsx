@@ -1,9 +1,15 @@
 import { Home, BarChart2, Map, FileText, Users, Settings, LogOut, AlertTriangle, FilePlus } from "lucide-react";
-import { Link, useLocation } from "wouter";
+import { Link, useLocation, useRoute } from "wouter";
 import { cn } from "@/lib/utils";
 
 export function AppSidebar() {
   const [location] = useLocation();
+  const [, navigate] = useRoute("/");
+
+  const handleLogout = () => {
+    localStorage.removeItem("isLoggedIn");
+    navigate("/");
+  };
 
   const navItems = [
     { icon: BarChart2, label: "Dashboard", href: "/admin/dashboard" },
@@ -44,12 +50,14 @@ export function AppSidebar() {
       </div>
 
       <div className="p-4 border-t border-sidebar-border">
-        <Link href="/login">
-          <a className="flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors">
-            <LogOut size={18} />
-            Sign Out
-          </a>
-        </Link>
+        <button
+          onClick={handleLogout}
+          data-testid="button-logout"
+          className="w-full flex items-center gap-3 px-4 py-3 rounded-md text-sm font-medium text-destructive hover:bg-destructive/10 transition-colors"
+        >
+          <LogOut size={18} />
+          Sign Out
+        </button>
       </div>
     </div>
   );
