@@ -7,9 +7,24 @@ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContaine
 import { AlertTriangle, Activity, MapPin, Car, CloudRain, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useToast } from "@/hooks/use-toast";
 
 export default function AdminDashboard() {
   const [timeRange, setTimeRange] = useState("year");
+  const { toast } = useToast();
+  const [isRetraining, setIsRetraining] = useState(false);
+
+  const handleRetrain = () => {
+    setIsRetraining(true);
+    setTimeout(() => {
+      setIsRetraining(false);
+      toast({
+        title: "Model Retrained Successfully",
+        description: "The accident prediction model has been updated with the latest data.",
+        duration: 3000,
+      });
+    }, 2000);
+  };
 
   // Calculate stats
   const totalAccidents = MOCK_ACCIDENTS.length;
@@ -49,7 +64,13 @@ export default function AdminDashboard() {
             </div>
             <div className="flex gap-3">
               <Button variant="outline" onClick={() => window.print()}>Export Report</Button>
-              <Button className="bg-primary text-primary-foreground hover:bg-primary/90">Retrain Model</Button>
+              <Button 
+                className="bg-primary text-primary-foreground hover:bg-primary/90"
+                onClick={handleRetrain}
+                disabled={isRetraining}
+              >
+                {isRetraining ? "Training..." : "Retrain Model"}
+              </Button>
             </div>
           </div>
 
@@ -83,32 +104,32 @@ export default function AdminDashboard() {
               title="Model Accuracy" 
               value="94.2%" 
               icon={Activity}
-              description="Last training: 2h ago"
+              description="Last training: Just now"
             />
           </div>
 
           {/* Main Content Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 h-[500px]">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Map takes up 2 columns */}
-            <Card className="lg:col-span-2 border shadow-sm flex flex-col">
-              <CardHeader className="pb-2">
+            <Card className="lg:col-span-2 border shadow-sm flex flex-col h-[500px]">
+              <CardHeader className="pb-2 shrink-0">
                 <CardTitle className="flex justify-between items-center">
                   <span>Live Hotspot Map</span>
                   <span className="text-xs font-normal px-2 py-1 bg-green-100 text-green-800 rounded-full animate-pulse">Live Updates On</span>
                 </CardTitle>
               </CardHeader>
-              <CardContent className="flex-1 p-0 relative min-h-[300px]">
-                <HotspotMap accidents={MOCK_ACCIDENTS} className="h-full w-full rounded-none border-0" />
+              <CardContent className="flex-1 p-0 relative min-h-0">
+                <HotspotMap accidents={MOCK_ACCIDENTS} className="h-full w-full rounded-none border-0 rounded-b-lg" />
               </CardContent>
             </Card>
 
             {/* Recent Alerts / Feed */}
-            <Card className="lg:col-span-1 flex flex-col">
-              <CardHeader>
+            <Card className="lg:col-span-1 flex flex-col h-[500px]">
+              <CardHeader className="shrink-0">
                 <CardTitle>Recent Alerts</CardTitle>
               </CardHeader>
-              <CardContent className="flex-1 overflow-y-auto pr-2 space-y-4">
-                {[1, 2, 3, 4, 5].map((i) => (
+              <CardContent className="flex-1 overflow-y-auto pr-2 space-y-4 min-h-0">
+                {[1, 2, 3, 4, 5, 6, 7].map((i) => (
                   <div key={i} className="flex gap-3 p-3 rounded-lg bg-muted/50 border border-muted hover:bg-muted transition-colors">
                     <div className="mt-1 text-destructive">
                       <AlertTriangle size={16} />

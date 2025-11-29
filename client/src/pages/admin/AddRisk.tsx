@@ -71,7 +71,7 @@ export default function AddRisk() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2">
                         <Label>Location Selection</Label>
-                        <div className="h-[200px] w-full">
+                        <div className="h-[300px] w-full rounded-md overflow-hidden border">
                           <LocationPickerMap 
                             lat={parseFloat(coords.lat) || 28.7041} 
                             lng={parseFloat(coords.lng) || 77.1025} 
