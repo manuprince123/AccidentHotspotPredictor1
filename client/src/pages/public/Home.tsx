@@ -10,11 +10,15 @@ import { Slider } from "@/components/ui/slider";
 import { AlertTriangle, CheckCircle, MapPin, Navigation, Cloud, ThermometerSun, Activity } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { queryClient } from "@/lib/queryClient";
+import { mlPredictor } from "@/lib/mlPredictor";
 
 export default function Home() {
   const { data: accidents, refetch } = useAccidentData();
   const [riskResult, setRiskResult] = useState<null | { level: 'low' | 'medium' | 'high', probability: number }>(null);
   const [loading, setLoading] = useState(false);
+  const [selectedRoadType, setSelectedRoadType] = useState("highway");
+  const [selectedWeather, setSelectedWeather] = useState("clear");
+  const [trafficDensity, setTrafficDensity] = useState([50]);
 
   // Refetch accidents data when home page loads to pick up any new added risks
   useEffect(() => {
@@ -22,16 +26,26 @@ export default function Home() {
     refetch();
   }, [refetch]);
 
+  // Train ML model when accidents data loads
+  useEffect(() => {
+    if (accidents && accidents.length > 0) {
+      mlPredictor.trainModel(accidents);
+    }
+  }, [accidents]);
+
   const handlePredict = () => {
     setLoading(true);
-    // Simulate ML prediction delay
+    // Use real ML model prediction
     setTimeout(() => {
-      const randomProb = Math.floor(Math.random() * 40) + 60; // 60-100
-      const isHigh = Math.random() > 0.5;
-      setRiskResult({
-        level: isHigh ? 'high' : 'medium',
-        probability: isHigh ? 80 + Math.random() * 15 : 40 + Math.random() * 20
+      const currentHour = new Date().getHours();
+      const prediction = mlPredictor.predict({
+        roadType: selectedRoadType,
+        weather: selectedWeather,
+        trafficDensity: trafficDensity[0],
+        hour: currentHour
       });
+
+      setRiskResult(prediction);
       setLoading(false);
     }, 1500);
   };
@@ -61,28 +75,28 @@ export default function Home() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label>Road Type</Label>
-                <Select defaultValue="highway">
+                <Select value={selectedRoadType} onValueChange={setSelectedRoadType}>
                   <SelectTrigger>
                     <SelectValue placeholder="Select road type" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="highway">Highway</SelectItem>
-                    <SelectItem value="city">City Road</SelectItem>
-                    <SelectItem value="rural">Rural Road</SelectItem>
+                    <SelectItem value="Highway">Highway</SelectItem>
+                    <SelectItem value="City Road">City Road</SelectItem>
+                    <SelectItem value="Rural Road">Rural Road</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
 
               <div className="space-y-2">
                 <Label>Weather Condition</Label>
-                <Select defaultValue="clear">
+                <Select value={selectedWeather} onValueChange={setSelectedWeather}>
                   <SelectTrigger>
                     <SelectValue placeholder="Select weather" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="clear">Clear Sky</SelectItem>
-                    <SelectItem value="rainy">Rainy / Wet</SelectItem>
-                    <SelectItem value="foggy">Fog / Mist</SelectItem>
+                    <SelectItem value="Clear">Clear Sky</SelectItem>
+                    <SelectItem value="Rainy">Rainy / Wet</SelectItem>
+                    <SelectItem value="Foggy">Fog / Mist</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -90,9 +104,9 @@ export default function Home() {
               <div className="space-y-4 pt-2">
                 <div className="flex justify-between">
                   <Label>Traffic Density</Label>
-                  <span className="text-xs text-muted-foreground">High</span>
+                  <span className="text-xs text-muted-foreground">{trafficDensity[0]}%</span>
                 </div>
-                <Slider defaultValue={[50]} max={100} step={1} />
+                <Slider value={trafficDensity} onValueChange={setTrafficDensity} max={100} step={1} />
               </div>
             </CardContent>
             
