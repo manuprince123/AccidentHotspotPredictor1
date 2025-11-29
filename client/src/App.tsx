@@ -8,6 +8,7 @@ import Home from "@/pages/public/Home";
 import Login from "@/pages/auth/Login";
 import AdminDashboard from "@/pages/admin/Dashboard";
 import AddRisk from "@/pages/admin/AddRisk";
+import UserManagement from "@/pages/admin/UserManagement";
 
 function Router() {
   return (
@@ -16,6 +17,7 @@ function Router() {
       <Route path="/login" component={Login} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
       <Route path="/admin/add-risk" component={AddRisk} />
+      <Route path="/admin/users" component={UserManagement} />
       <Route path="/admin/map" component={AdminDashboard} /> {/* Reuse dashboard for demo map link */}
       <Route component={NotFound} />
     </Switch>
